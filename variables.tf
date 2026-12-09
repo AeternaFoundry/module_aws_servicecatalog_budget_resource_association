@@ -6,12 +6,21 @@ Required:
     - resource_id
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
     budget_name = string
     resource_id = string
     region      = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
 }
 
